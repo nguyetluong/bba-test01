@@ -190,3 +190,76 @@ console.log(arr1); // [2,3,10,25,266,2543]
             function- từ khóa bắt buộc
             tenHam- Tên do bạn đặt
             {} - Thân hàm, chứa code thực thi
+
+# Utils function
+## Array utils
+### hàm map
+    **Tạo mảng mới bằng cách áp dụng một hàm lên từng phần tử của mảng gốc. Trả về mảng mới có cùng độ dài. ko thay đổi mảng gốc.**
+    const numbers = [1,2,3,4,5];
+    const doubled = numbers.map(num => num *2);
+
+    console.log(doubled); // [2,4,6,8,10]
+    console.log(numbers);// [1,2,3,4,5]
+
+ví dụ 2: 
+    const students = [An, Bình,Phong];
+    const studentsList = students.map ((name, index) => ({
+        id: index + 1,
+        name: name,
+        code: SV00${index+1}
+    }));
+    console.log(studentsList);
+
+### hàm filter
+**Tạo mảng mới chỉ chứa các phần tử thỏa mãn điều kiện trong hàm callback. Trả về mảng đã được lọc**
+    const numbers = [1,2,3,4,5,6,7,8,9,10];
+    const evenNumbers = numbers.filter(num => num %2 ===0);
+
+    console.log(evenNumbers); // [2,4,6,8,10]
+
+// Ví dụ kết hợp nhiều điều kiện
+
+### hàm find
+**Tìm và trả về phần tử đầu tiên trong mảng thỏa mãn điều kiện. Trả về undefine nếu không tìm thấy**
+    const numbers [1,5,3,8,2,10,7];
+// Tìm số chẵn đầu tiên
+    const firstEven = numbers.find(num => num %2 ===0);
+    console.log(firstEven); //8
+
+// Tìm số lớn hơn 6 đầu tiên
+    const greaterThan6 = number.find(num => num >6);
+    console.log(greaterThan6); //8
+
+// Không tìm thấy 
+    const negative = number.find(num => num <0);
+    console.log(negative); // undefine
+
+### reduce
+Duyệt qua mảng và *tích lũy** các phần tử thành một giá trị duy nhất (số, chuôc, object...) dựa trên **hàm callback**
+     const numbers [1,2,3,4,5]
+// Cách hoạt động từng bước
+     const sum = numbers.reduce((accumulator,current) => {
+        console.log(`accumulator: ${accumulator}, current: ${current}`);
+        return accumulator + current;
+     },0);
+    // accumulator: 0, current: 1 -> return 1
+    // accumulator: 1, current: 2 -> return 3
+    // accumulator: 3, current: 3 -> return 6
+    // accumulator: 6, current: 4 -> return 10
+    // accumulator: 10, current: 5 -> return 15
+     console.log(sum); //15
+
+### hàm some
+Kiểm tra xem có ít nhất một phần tử trong mảng thỏa mãn điều kiện hay không. Trả về true/false
+
+### hàm every
+Kiểm tra xem tất cả phần tử trong mảng có thỏa mãn điều kiện hay không. Trả về true/false
+
+### hàm sort
+Sắp xếp tất cả các phần tử trong mảng theo thứ tự (mặc định là alphabet/tăng dần). Thay đổi mảng gốc
+
+// sort chuỗi
+    const fruits = ['banana', 'apple', 'orange', 'grape'];
+    fruit.sort();
+    console.log(fruits); // ['apple', 'banana', 'orange', 'grape']
+// sort số
